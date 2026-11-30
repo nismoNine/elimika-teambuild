@@ -3985,6 +3985,12 @@ function openAdminPanel() {
       <button class="btn btn-sun sm" data-act="saveAdmin">Save</button>
       <button class="btn btn-ghost sm" data-act="closeModal">Close</button>
     </div>
+    <details class="learning-report"><summary>Presenter tools</summary><div class="mfoot" style="flex-wrap:wrap">
+      <button class="btn btn-leaf sm" data-act="demoUnlock">Unlock all lessons (demo)</button>
+      <button class="btn btn-ghost sm" data-act="demoReset">Start fresh</button>
+    </div></details>
+    <div style="display:none">
+    </div>
   </div>`;
 }
 
@@ -4485,6 +4491,8 @@ const ACTIONS = {
     if (val === ST_DATA.pin) { ding('good'); openAdminPanel(); }
     else ding('soft');
   },
+  demoUnlock: () => { const p=P(); for(const list of Object.values(CHAPTERS)) list.forEach(ch=>{p.unl[ch.id]=true;p.starsMap[ch.id]=Math.max(3,p.starsMap[ch.id]||0);}); p.microDone=true; ST_DATA.firstRunDone=true; saveState(); ACTIONS.closeModal && ACTIONS.closeModal(); render(); },
+  demoReset: () => { if(!confirm('Erase all progress on this device and start fresh?')) return; try{localStorage.removeItem(STORE_KEY);}catch(e){} location.reload(); },
   saveAdmin: () => { const cc=document.getElementById('flowCaptions');if(cc){ST_DATA.captions=cc.checked;document.body.dataset.captions=cc.checked?'on':'off';}
     const p = P();
     const nm = (document.getElementById('nmEdit') || {}).value.trim();
